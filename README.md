@@ -25,59 +25,13 @@ bin/rails generate solidus_shipstation:install
 
 The installer will create a configuration initializer that you'll need to customize.
 
-The installer will also create a migration, which is required by the API integration. If you are
-going to use the XML integration, feel free to delete the migration file, as those columns won't be
-used by the extension.
+The installer will also create a migration, which is required by the API integration.
 
 ## Usage
 
-This extension can integrate with ShipStation in two ways.
-
-### XML integration
-
-The [XML integration](https://help.shipstation.com/hc/en-us/articles/360025856192-Custom-Store-Development-Guide)
-works by exposing a route in your Solidus application that generates an XML feed of all recently
-created and updated shipments in your Solidus store.
-
-#### XML integration: Configuration
-
-In order to enable the XML integration, make sure to configure the relevant section of the
-configuration initializer, and configure your ShipStation store accordingly:
-
-- **Username**: the username defined in your configuration.
-- **Password**: the password defined in your configuration.
-- **URL to custom page**: `https://yourdomain.com/shipstation.xml`.
-
-You can also configure your ShipStation store to pull the XML feed automatically on a recurring
-basis, or manually by clicking the "Refresh stores" button.
-
-There are five shipment states for an order (= shipment) in ShipStation. These states do not
-necessarily align with Solidus, but you can configure ShipStation to create a mapping for your
-specific needs. Here's the recommended mapping:
-
-ShipStation description | ShipStation status | Solidus status
-------------------------|--------------------|---------------
-Awaiting Payment        | `unpaid`           | `pending`
-Awaiting Shipment       | `paid`             | `ready`
-Shipped                 | `shipped`          | `shipped`
-Cancelled               | `cancelled`        | `cancelled`
-On-Hold                 | `on-hold`          | `pending`
-
-Once you've configured the XML integration in your app and ShipStation, there's nothing else you
-need to do. ShipStation will 
-
-#### XML integration: Usage
-
-There's nothing you need to do. Once properly configured, the integration just works!
-
-#### XML integration: Gotchas
-
-There are a few gotchas you need to be aware of:
-
-- If you change the shipping method of an order in ShipStation, the change will not be reflected in
-  Solidus and the tracking link might not work properly.
-- When `shipstation_capture_at_notification` is enabled, any errors during payment capture will
-  prevent the update of the shipment's tracking number.
+This fork integrates with ShipStation through the API only. The XML integration and its
+`/shipstation` route were removed: the route was protected by a single Basic-auth credential, and
+anyone holding it could pull the personal data of every order.
 
 ### API integration
 
